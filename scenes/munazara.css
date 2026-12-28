@@ -1,0 +1,37 @@
+/* مجلس أهل الأديان ('Uyun 1:139–157 = al-Tawhid p417 ff., «حدّثني من سمع الحسن بن محمّد النوفليّ»; every chip
+   weak and dashed): al-Ma'mun's hall at Marw from morning to evening, the seven gathered peoples in their seats, his
+   entry, the Jathaliq, Ra's al-Jalut, the Hirbadh, 'Imran's sujud, the hall emptying. The words keep to a right-hand
+   column over a soft dark panel; the hall takes the left and centre. On phones the words sit on top over a scrim and
+   the hall keeps the lower part. The art notes («من الخبر … ومن الرسم لا من الخبر …») show on every screen size. One
+   breakpoint (640px), as in the canvas. Shape: rawda.css. */
+.munazara .stage { background: #0d0a08; }
+.munazara .mn-t { top: 8vh; max-width: min(100%, 33rem); }
+/* a soft dark panel under the whole block: the column runs down over the hall's lit right wall and the lamps */
+.munazara .mn-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(12, 9, 7, .78); border-radius: 14px; filter: blur(12px);
+}
+.munazara .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.munazara .qt { font-size: clamp(1.15rem, 1.1vw + .6rem, 1.7rem); max-width: 30ch; margin-top: .35rem; }
+.munazara .kick { color: var(--green-hi); }
+.munazara .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.mn-note, .mn-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.mn-note { color: var(--fg-dim); }
+.mn-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .munazara .mn-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .munazara .mn-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(12, 9, 7, .92) 64%, rgba(12, 9, 7, 0)); border-radius: 0; filter: none; }
+  .munazara .cap { font-size: .92rem; line-height: 1.78; }
+  .munazara .qt { font-size: 1rem; line-height: 1.72; }
+  .mn-note, .mn-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .munazara .mn-t::before { display: none; }
+:root:not(.fx-on) .munazara .stage { padding-bottom: 80vh; }
+html.en .mn-note > .en, html.en .mn-gloss > .en { font-size: .88em; }
+/* English: the translation under each line makes the column taller than a 1440×900 screen; in English the column
+   widens and scales down a little so every beat stays clear of the dock (phone: the last beat, with the long gloss, scales down) */
+@media (min-width: 641px) { html.en.fx-on .munazara .mn-t { max-width: min(100%, 38rem); zoom: .84; top: calc(8vh / .84); } html.en.fx-on .munazara .mn-t .cap, html.en.fx-on .mn-note, html.en.fx-on .mn-gloss { max-width: none; } }
+@media (max-width: 640px) { html.en.fx-on .munazara .mn-t:last-of-type { zoom: .92; top: calc(8vh / .92); } }
+/* English on phones: the longer column would run its last lines over the seat names drawn in the hall, so its panel stays
+   dark down to its last line */
+@media (max-width: 640px) { html.en.fx-on .munazara .mn-t::before { background: linear-gradient(to bottom, rgba(12, 9, 7, .92) calc(100% - 7vh), rgba(12, 9, 7, 0)); } }

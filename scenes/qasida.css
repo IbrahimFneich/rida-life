@@ -1,0 +1,57 @@
+/* مدارسُ آيات ('Uyun 2:294–295, Abu al-Salt): Di'bil recites before al-Rida at Marw. A lamp-lit hall seen from the
+   front, an arched opening at the back; the room takes the left and centre, the words keep to a right-hand column
+   over a soft dark panel. Each verse is set as a poem, its two hemistichs side by side: on desktop the verse stands in
+   the picture to the left of the column (over the dark upper hall), on phones it sits in the caption block, the two
+   hemistichs stacked (the first to the right, the second to the left). His own two verses are gold. The gloss («من
+   الخبر … ومن الرسم لا من الخبر …») shows on every screen size. One breakpoint (640px), as in the canvas. Shape: eid.css. */
+.qasida .stage { background: #0d0907; }
+.qasida .qs-t { top: 8vh; width: min(100%, 33rem); max-width: min(100%, 33rem); }
+.qasida .qs-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(12, 9, 6, .74); border-radius: 14px; filter: blur(12px);
+}
+.qasida .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.qasida .kick { color: var(--green-hi); }
+/* a verse: two columns of hemistichs, centred; the size follows the room left of the column */
+.qs-v {
+  display: grid; grid-template-columns: auto auto; column-gap: 2.2em; justify-content: center; margin: .2rem 0 .5rem;
+  font: 700 clamp(1.1rem, calc((100vw - 33rem - 11vw) / 24), 1.9rem) / 1.95 var(--f-naskh); color: #f7ecd4;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .95), 0 0 24px rgba(0, 0, 0, .9);
+}
+.qs-v > span { white-space: nowrap; text-align: center; }
+.qs-v.qs-r { color: var(--gold-hi); }
+.qs-note, .qs-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.qs-note { color: var(--fg-dim); }
+.qs-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (min-width: 641px) {
+  .qasida .qs-v { position: absolute; top: -.5rem; right: calc(100% + 3vw); width: calc(100vw - 33rem - 11vw); }
+  .qasida .qs-v::before {
+    content: ""; position: absolute; z-index: -1; inset: -1.4rem 0; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(10, 7, 5, .7), rgba(10, 7, 5, .35) 70%, rgba(10, 7, 5, 0));
+  }
+}
+/* narrow desktops and tablets: no room left of the column, so the verse stays in it, its hemistichs stacked */
+@media (min-width: 641px) and (max-width: 1050px) {
+  .qasida .qs-v { position: static; width: auto; grid-template-columns: 1fr; font-size: 1.3rem; }
+  .qasida .qs-v::before { display: none; }
+  .qs-v > span:nth-child(odd) { text-align: right; }
+  .qs-v > span:nth-child(even) { text-align: left; }
+}
+@media (max-width: 640px) {
+  .qasida .qs-t { top: 8vh; left: 0; right: 0; width: auto; max-width: 100%; }
+  .qasida .qs-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(12, 9, 6, .92) 64%, rgba(12, 9, 6, 0)); border-radius: 0; filter: none; }
+  .qasida .cap { font-size: .92rem; line-height: 1.78; }
+  .qs-v { grid-template-columns: 1fr; font-size: 1.1rem; line-height: 1.75; margin: .1rem 0 .3rem; }
+  .qs-v > span:nth-child(odd) { text-align: right; }
+  .qs-v > span:nth-child(even) { text-align: left; }
+  .qs-note, .qs-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .qasida .qs-t::before { display: none; }
+html:not(.fx-on) .qasida .qs-t { width: auto; max-width: min(92vw, 44rem); }
+html:not(.fx-on) .qasida .qs-v { position: static; width: auto; font-size: clamp(1.1rem, 1.7vw, 1.6rem); }
+html:not(.fx-on) .qasida .qs-v::before { display: none; }
+:root:not(.fx-on) .qasida .stage { padding-bottom: 80vh; }
+html.en .qs-note > .en, html.en .qs-gloss > .en { font-size: .88em; }
+/* English: the verse's translation spans both hemistich columns and wraps (the hemistichs themselves never wrap) */
+html.en .qs-v > .en { grid-column: 1 / -1; white-space: normal; }
+@media (min-width: 641px) { html.en .qs-v > .en { text-align: center; margin-inline: auto; } }

@@ -1,0 +1,26 @@
+/* هذه تربتي ('Uyun 2:147; al-Irshad 2:271 in the gloss): night at Sanabad, the mountain behind, the domed room in
+   Humayd's house cut away, Harun's grave a plain box, the line he draws beside it, then the prayer toward the qibla and
+   the long prostration Abu al-Salt counted. The words keep to a right-hand column over a soft dark scrim; the room takes
+   the left and centre. On phones the words sit on top over a scrim and the room keeps the lower part. The gloss («من
+   الخبر … ومن الرسم لا من الخبر …») shows on every screen size. One breakpoint (640px), as in the canvas. Shape: kazim zar.css. */
+.turba .stage { background: #07060a; }
+.turba .tb-t { top: 8vh; max-width: min(100%, 33rem); }
+.turba .tb-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(7, 6, 10, .82), rgba(7, 6, 10, .44) 60%, rgba(7, 6, 10, 0));
+}
+.turba .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.turba .kick { color: var(--green-hi); }
+.turba .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.tb-note, .tb-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.tb-note { color: var(--fg-dim); }
+.tb-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .turba .tb-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .turba .tb-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(7, 6, 10, .92) 64%, rgba(7, 6, 10, 0)); }
+  .turba .cap { font-size: .92rem; line-height: 1.78; }
+  .tb-note, .tb-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .turba .tb-t::before { display: none; }
+:root:not(.fx-on) .turba .stage { padding-bottom: 80vh; }
+html.en .tb-note > .en, html.en .tb-gloss > .en { font-size: .88em; }

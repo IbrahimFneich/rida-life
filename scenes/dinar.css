@@ -1,0 +1,31 @@
+/* دَين الغفاريّ (al-Kafi 1:487–488, Ibn Jumhur's chain, weak: every chip is dashed): al-'Urayd in the morning, his
+   house gate and the donkey; the day passing over al-Ghifari on the bench; dusk, the people and the beggars; the meal and
+   the cushion; al-Ghifari's own room, the lamp, the forty-eight dinars and the one that shines. The words keep to a
+   right-hand column over a soft dark panel; the picture takes the left and centre. On phones the words sit on top over a
+   scrim and the picture keeps the lower part. The art notes («من الخبر … ومن الرسم لا من الخبر …») show on every screen
+   size. One breakpoint (640px), as in the canvas. Shape: rawda.css, eid.css. */
+.dinar .stage { background: #0c0907; }
+.dinar .dn-t { top: 8vh; max-width: min(100%, 33rem); }
+/* a soft dark panel under the whole block: the column runs over the morning sky and the wall, and later the lamp */
+.dinar .dn-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(12, 9, 7, .76); border-radius: 14px; filter: blur(12px);
+}
+.dinar .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.dinar .qt { font-size: clamp(1.3rem, 1.5vw + .6rem, 2.1rem); max-width: 26ch; margin-top: .35rem; }
+.dinar .dn-end .qt { color: var(--gold-hi); }
+.dinar .kick { color: var(--green-hi); }
+.dinar .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.dn-note, .dn-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.dn-note { color: var(--fg-dim); }
+.dn-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .dinar .dn-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .dinar .dn-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(12, 9, 7, .92) 64%, rgba(12, 9, 7, 0)); border-radius: 0; filter: none; }
+  .dinar .cap { font-size: .92rem; line-height: 1.78; }
+  .dinar .qt { font-size: 1.15rem; line-height: 1.7; }
+  .dn-note, .dn-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .dinar .dn-t::before { display: none; }
+:root:not(.fx-on) .dinar .stage { padding-bottom: 80vh; }
+html.en .dn-note > .en, html.en .dn-gloss > .en { font-size: .88em; }
