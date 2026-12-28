@@ -1,0 +1,30 @@
+/* صلاة العيد (al-Kafi 1:489–490; al-Irshad 2:265 in the gloss): Marw at sunrise, the roofs full of people, he comes out
+   of his door barefoot with a staff and a white turban, the takbir, the commanders down off their mounts, then the
+   messenger and his ride back. The words keep to a right-hand column over a soft dark scrim; the street takes the left
+   and centre. On phones the words sit on top over a scrim and the street keeps the lower part. The gloss («من الخبر …
+   ومن الرسم لا من الخبر …») shows on every screen size. One breakpoint (640px), as in the canvas. Shape: kazim zar.css. */
+.eid .stage { background: #0e0a08; }
+.eid .ed-t { top: 8vh; max-width: min(100%, 33rem); }
+/* a soft dark panel under the whole block: on desktop the column (up to ~80% of a 720px screen) runs down over the
+   bright horizon and the roof-line people, so the text needs its own ground */
+.eid .ed-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(12, 9, 6, .74); border-radius: 14px; filter: blur(12px);
+}
+.eid .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.eid .kick { color: var(--green-hi); }
+.ed-note, .ed-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.ed-note { color: var(--fg-dim); }
+.ed-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .eid .ed-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .eid .ed-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(12, 9, 6, .92) 64%, rgba(12, 9, 6, 0)); border-radius: 0; filter: none; }
+  .eid .cap { font-size: .92rem; line-height: 1.78; }
+  .ed-note, .ed-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .eid .ed-t::before { display: none; }
+:root:not(.fx-on) .eid .stage { padding-bottom: 80vh; }
+html.en .ed-note > .en, html.en .ed-gloss > .en { font-size: .88em; }
+/* English: the translation under each line makes the column taller than a 1440×900 screen; in English the column
+   widens and scales down a little so every beat stays clear of the dock */
+@media (min-width: 641px) { html.en.fx-on .eid .ed-t { max-width: min(100%, 38rem); zoom: .97; top: calc(8vh / .97); } html.en.fx-on .eid .ed-t .cap, html.en.fx-on .ed-note, html.en.fx-on .ed-gloss { max-width: none; } }

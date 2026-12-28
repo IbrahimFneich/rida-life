@@ -1,0 +1,40 @@
+/* المسير (in الطريق): the road from Medina to Marw as a map. The words keep to a right-hand column over a soft dark
+   panel; the map takes the left. On phones the words sit on top over a scrim and the map keeps the lower half. The two
+   reports on Kufa sit side by side, each marked with its line on the map (solid gold: Abu al-Salt; dashed teal:
+   al-Bazanti). The gloss («من الخبر … ومن الرسم لا من الخبر …») shows on every screen size. Shape: eid.css. */
+.masir .stage { background: #0b0907; }
+.masir .ms-t { top: 8vh; max-width: min(100%, 33rem); }
+.masir .ms-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(12, 9, 6, .78); border-radius: 14px; filter: blur(12px);
+}
+.masir .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.masir .qt { font-size: clamp(1.4rem, 1.5vw + .7rem, 2.2rem); max-width: 26ch; }
+.masir .kick { color: var(--green-hi); }
+.masir .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.ms-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: .2rem; }
+.ms-two .cap { font-size: .98rem; line-height: 1.85; }
+.ms-two .src { font-size: .66rem; }
+.ms-who { display: flex; align-items: center; gap: .55rem; margin: 0 0 .3rem; font: 500 .8rem / 1.5 var(--f-ui); }
+.ms-who::before { content: ""; flex: none; width: 1.7rem; border-top: 2px solid currentColor; }
+.ms-a .ms-who { color: #f3d98f; }
+.ms-b .ms-who { color: #9fd6c9; }
+.ms-b .ms-who::before { border-top-style: dashed; }
+.ms-note, .ms-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.ms-note { color: var(--fg-dim); }
+.ms-gloss { font-size: .76rem; }
+.ms-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .masir .ms-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .masir .ms-t::before { inset: -6vh 0 -6vh; background: linear-gradient(to bottom, rgba(12, 9, 6, .93) 70%, rgba(12, 9, 6, 0)); border-radius: 0; filter: none; }
+  .masir .cap { font-size: .92rem; line-height: 1.78; }
+  .masir .qt { font-size: 1.22rem; line-height: 1.75; }
+  .ms-two { grid-template-columns: 1fr; gap: .35rem; }
+  .ms-two .cap { font-size: .84rem; line-height: 1.68; }
+  .ms-two .src { margin-top: .25rem; }
+  .ms-who { margin: 0; font-size: .72rem; }
+  .ms-note, .ms-gloss { font-size: .7rem; line-height: 1.68; margin-top: .5rem; }
+}
+html:not(.fx-on) .masir .ms-t::before { display: none; }
+:root:not(.fx-on) .masir .stage { padding-bottom: 80vh; }
+html.en .ms-note > .en, html.en .ms-gloss > .en { font-size: .88em; }
